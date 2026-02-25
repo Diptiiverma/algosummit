@@ -14,6 +14,8 @@ import AdminNotes from "./pages/admin/AdminNotes";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminUsers from "./pages/admin/AdminUsers";
 import NotFound from "./pages/NotFound";
+import TopicList from "./pages/topics/TopicList";
+import TopicPage from "./pages/topics/TopicPage";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +30,8 @@ const App = () => (
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/topics" element={<TopicList />} />
+          <Route path="/topics/:slug" element={<TopicPage />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminOverview />} />
             <Route path="upload" element={<AdminUpload />} />

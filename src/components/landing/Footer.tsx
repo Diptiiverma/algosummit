@@ -1,5 +1,5 @@
-import { BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
+import Logo from "@/components/Logo";
 
 export default function Footer() {
   return (
@@ -8,10 +8,8 @@ export default function Footer() {
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
             <Link to="/" className="mb-3 flex items-center gap-2 font-heading text-xl font-bold">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-hero-gradient">
-                <BookOpen className="h-5 w-5 text-primary-foreground" />
-              </div>
-              <span>DSANotes</span>
+              <Logo alt="AlgoSummit" />
+              <span>AlgoSummit</span>
             </Link>
             <p className="max-w-sm text-sm text-muted-foreground">
               Structured DSA notes, curated problem sets, and roadmaps to help you crack coding interviews.
@@ -39,7 +37,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-border/50 pt-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} DSANotes. All rights reserved.
+          © {new Date().getFullYear()} AlgoSummit. All rights reserved.
         </div>
       </div>
     </footer>

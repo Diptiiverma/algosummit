@@ -21,8 +21,8 @@ const paths = [
 
 export default function LearningPathSection() {
   return (
-    <section className="py-20" id="learning-paths">
-      <div className="container">
+    <section className="py-20 scroll-mt-24" id="learning-paths">
+      <div className="container min-h-[calc(100vh-96px)] flex flex-col justify-center relative -translate-y-6 md:-translate-y-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { BookOpen, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Logo from "@/components/Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -30,10 +31,8 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-md">
         <Link to="/" className="mb-8 flex items-center justify-center gap-2 font-heading text-2xl font-bold">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-hero-gradient">
-            <BookOpen className="h-5 w-5 text-primary-foreground" />
-          </div>
-          DSANotes
+          <Logo alt="AlgoSummit" />
+          AlgoSummit
         </Link>
 
         <div className="rounded-2xl border border-border/50 bg-card p-8 shadow-card">

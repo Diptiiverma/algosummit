@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, Outlet, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { BookOpen, LayoutDashboard, Upload, FileText, ShoppingCart, Users, LogOut } from "lucide-react";
+import { LayoutDashboard, Upload, FileText, ShoppingCart, Users, LogOut } from "lucide-react";
+import Logo from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import type { User } from "@supabase/supabase-js";
 
@@ -45,9 +46,7 @@ export default function AdminLayout() {
       {/* Sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-border/50 bg-card lg:block">
         <div className="flex h-16 items-center gap-2 border-b border-border/50 px-6">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-hero-gradient">
-            <BookOpen className="h-4 w-4 text-primary-foreground" />
-          </div>
+          <Logo alt="AlgoSummit" className="h-8 w-8 rounded-lg object-contain" />
           <span className="font-heading text-lg font-bold">Admin</span>
         </div>
         <nav className="flex flex-col gap-1 p-4">

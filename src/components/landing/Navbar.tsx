@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, BookOpen } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import Logo from "@/components/Logo";
+import { Switch } from "@/components/ui/switch";
+import { useTheme } from "next-themes";
 
 const navLinks = [
   { label: "Topic-Wise DSA", href: "#topic-wise" },
   { label: "Pattern-Wise DSA", href: "#pattern-wise" },
+  { label: "Notes Store", href: "/store" },
   { label: "Why My Notes", href: "#why-notes" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
@@ -14,15 +18,14 @@ const navLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <nav className="sticky top-0 z-50 border-b border-border/50 bg-card/80 backdrop-blur-xl">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-heading text-xl font-bold">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-hero-gradient">
-            <BookOpen className="h-5 w-5 text-primary-foreground" />
-          </div>
-          <span>DSA<span className="text-gradient">Notes</span></span>
+          <Logo alt="AlgoSummit" />
+          <span>Algo<span className="text-gradient">Summit</span></span>
         </Link>
 
         {/* Desktop */}
@@ -39,6 +42,12 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <Switch
+            checked={resolvedTheme === "dark"}
+            onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
+            aria-label="Toggle dark mode"
+            className="h-6 w-11"
+          />
           <Button variant="ghost" size="sm" asChild>
             <Link to="/login">Log in</Link>
           </Button>

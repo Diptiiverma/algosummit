@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Download, LogOut, User } from "lucide-react";
+import { Download, LogOut, User } from "lucide-react";
+import Logo from "@/components/Logo";
 import type { User as SupaUser } from "@supabase/supabase-js";
 
 export default function DashboardPage() {
@@ -36,10 +37,8 @@ export default function DashboardPage() {
       <header className="sticky top-0 z-50 border-b border-border/50 bg-card/80 backdrop-blur-xl">
         <div className="container flex h-16 items-center justify-between">
           <Link to="/" className="flex items-center gap-2 font-heading text-xl font-bold">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-hero-gradient">
-              <BookOpen className="h-5 w-5 text-primary-foreground" />
-            </div>
-            DSANotes
+            <Logo alt="AlgoSummit" />
+            AlgoSummit
           </Link>
           <div className="flex items-center gap-3">
             <span className="text-sm text-muted-foreground">{user?.email}</span>
