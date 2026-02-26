@@ -2,89 +2,161 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
 
+/* ============================================================
+   LIGHT MODE — Inspired by Image 1 (Anidio)
+   Soft violet/purple with white surfaces, wave sections,
+   3D card feels, rich gradients
+   ============================================================ */
 @layer base {
   :root {
-    --background: 260 30% 96%;
-    --foreground: 260 40% 10%;
+    /* ── Backgrounds ── */
+    --background: 252 60% 97%;          /* near-white with a violet tint */
+    --foreground: 258 45% 12%;          /* deep purple-black */
 
+    /* ── Card ── */
     --card: 0 0% 100%;
-    --card-foreground: 260 40% 10%;
+    --card-foreground: 258 45% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 260 40% 10%;
+    --popover-foreground: 258 45% 12%;
 
-    --primary: 265 60% 50%;
+    /* ── Primary (violet) ── */
+    --primary: 268 75% 55%;             /* vivid violet */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 260 20% 92%;
-    --secondary-foreground: 260 40% 10%;
+    /* ── Secondary ── */
+    --secondary: 262 30% 93%;
+    --secondary-foreground: 258 45% 12%;
 
-    --muted: 260 15% 93%;
-    --muted-foreground: 260 10% 45%;
+    /* ── Muted ── */
+    --muted: 255 25% 93%;
+    --muted-foreground: 255 15% 48%;
 
-    --accent: 52 100% 55%;
-    --accent-foreground: 260 40% 10%;
+    /* ── Accent (golden/warm — like Anidio "yellow rocket") ── */
+    --accent: 38 95% 58%;
+    --accent-foreground: 258 45% 12%;
 
+    /* ── Destructive ── */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 260 15% 88%;
-    --input: 260 15% 88%;
-    --ring: 265 60% 50%;
+    /* ── Border / Input / Ring ── */
+    --border: 258 20% 88%;
+    --input: 258 20% 88%;
+    --ring: 268 75% 55%;
 
-    --radius: 0.75rem;
+    /* ── Radius ── */
+    --radius: 0.85rem;
 
+    /* ── Sidebar ── */
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 260 40% 10%;
-    --sidebar-primary: 265 60% 50%;
+    --sidebar-foreground: 258 45% 12%;
+    --sidebar-primary: 268 75% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 260 20% 95%;
-    --sidebar-accent-foreground: 260 40% 10%;
-    --sidebar-border: 260 15% 90%;
-    --sidebar-ring: 265 60% 50%;
+    --sidebar-accent: 262 30% 95%;
+    --sidebar-accent-foreground: 258 45% 12%;
+    --sidebar-border: 258 20% 90%;
+    --sidebar-ring: 268 75% 55%;
 
-    /* Custom tokens */
-    --hero-gradient: linear-gradient(135deg, hsl(265 60% 50%), hsl(280 70% 60%));
-    --accent-glow: 52 100% 55%;
+    /* ── Custom design tokens ── */
+    /* Main gradient: violet → purple → magenta (Image 1 hero) */
+    --hero-gradient: linear-gradient(135deg, hsl(268 75% 55%) 0%, hsl(282 78% 62%) 50%, hsl(295 70% 58%) 100%);
+    /* Section wave gradient (Image 1 bottom section) */
+    --section-gradient: linear-gradient(160deg, hsl(268 75% 55%) 0%, hsl(280 90% 45%) 100%);
+    /* Soft card glow */
+    --glow-primary: 0 0 40px hsl(268 75% 55% / 0.18), 0 0 80px hsl(268 75% 55% / 0.08);
+    --glow-accent: 0 0 30px hsl(38 95% 58% / 0.25);
+
+    --accent-glow: 38 95% 58%;
     --surface: 0 0% 100%;
-    --surface-raised: 260 20% 98%;
+    --surface-raised: 258 30% 98%;
     --success: 145 60% 42%;
     --success-foreground: 0 0% 100%;
+
+    /* Floating orbs for hero bg */
+    --orb-1: hsl(268 75% 55% / 0.12);
+    --orb-2: hsl(295 70% 58% / 0.10);
+    --orb-3: hsl(38 95% 58% / 0.08);
   }
 
+  /* ============================================================
+     DARK MODE — Inspired by Image 2 (NFT Landing)
+     Deep dark bg, neon purple/violet glows, electric accents
+     ============================================================ */
   .dark {
-    --background: 222 47% 11%;
-    --foreground: 214 32% 91%;
-    --card: 217 33% 18%;
-    --card-foreground: 214 32% 91%;
-    --popover: 217 33% 18%;
-    --popover-foreground: 214 32% 91%;
-    --primary: 265 70% 65%;
-    --primary-foreground: 260 40% 10%;
-    --secondary: 260 20% 18%;
-    --secondary-foreground: 260 10% 95%;
-    --muted: 260 15% 20%;
-    --muted-foreground: 260 10% 60%;
-    --accent: 52 100% 55%;
-    --accent-foreground: 260 40% 10%;
-    --destructive: 0 62% 30%;
+    /* ── Backgrounds ── */
+    --background: 252 40% 7%;           /* ultra-dark purple-black */
+    --foreground: 255 20% 92%;          /* soft lavender-white */
+
+    /* ── Card (slightly lighter dark) ── */
+    --card: 254 38% 10%;
+    --card-foreground: 255 20% 92%;
+
+    --popover: 254 38% 10%;
+    --popover-foreground: 255 20% 92%;
+
+    /* ── Primary (electric violet — neon) ── */
+    --primary: 270 100% 68%;            /* bright neon purple */
+    --primary-foreground: 252 40% 7%;
+
+    /* ── Secondary ── */
+    --secondary: 258 28% 15%;
+    --secondary-foreground: 255 20% 92%;
+
+    /* ── Muted ── */
+    --muted: 256 25% 14%;
+    --muted-foreground: 255 15% 55%;
+
+    /* ── Accent (hot magenta/pink — like NFT neon) ── */
+    --accent: 290 100% 65%;             /* neon magenta */
+    --accent-foreground: 255 20% 92%;
+
+    /* ── Destructive ── */
+    --destructive: 0 75% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 260 15% 20%;
-    --input: 260 15% 20%;
-    --ring: 265 70% 65%;
-    --sidebar-background: 260 25% 10%;
-    --sidebar-foreground: 260 10% 95%;
-    --sidebar-primary: 265 70% 65%;
-    --sidebar-primary-foreground: 260 40% 10%;
-    --sidebar-accent: 260 20% 15%;
-    --sidebar-accent-foreground: 260 10% 95%;
-    --sidebar-border: 260 15% 18%;
-    --sidebar-ring: 265 70% 65%;
+
+    /* ── Border / Input / Ring ── */
+    --border: 258 28% 18%;
+    --input: 258 28% 18%;
+    --ring: 270 100% 68%;
+
+    /* ── Sidebar ── */
+    --sidebar-background: 252 42% 8%;
+    --sidebar-foreground: 255 20% 92%;
+    --sidebar-primary: 270 100% 68%;
+    --sidebar-primary-foreground: 252 40% 7%;
+    --sidebar-accent: 258 28% 13%;
+    --sidebar-accent-foreground: 255 20% 92%;
+    --sidebar-border: 258 28% 16%;
+    --sidebar-ring: 270 100% 68%;
+
+    /* ── Custom design tokens ── */
+    /* Main gradient: deep violet → electric purple → neon (Image 2) */
+    --hero-gradient: linear-gradient(135deg, hsl(268 90% 45%) 0%, hsl(282 100% 55%) 50%, hsl(295 100% 60%) 100%);
+    /* Section gradient */
+    --section-gradient: linear-gradient(160deg, hsl(268 90% 35%) 0%, hsl(290 100% 45%) 100%);
+    /* Neon glows */
+    --glow-primary: 0 0 40px hsl(270 100% 68% / 0.35), 0 0 80px hsl(270 100% 68% / 0.15), 0 0 120px hsl(270 100% 68% / 0.05);
+    --glow-accent: 0 0 30px hsl(290 100% 65% / 0.4), 0 0 60px hsl(290 100% 65% / 0.2);
+
+    --accent-glow: 290 100% 65%;
+    --surface: 254 38% 10%;
+    --surface-raised: 254 35% 13%;
+    --success: 150 80% 48%;
+    --success-foreground: 0 0% 100%;
+
+    /* Neon orbs */
+    --orb-1: hsl(270 100% 68% / 0.15);
+    --orb-2: hsl(290 100% 65% / 0.12);
+    --orb-3: hsl(240 100% 65% / 0.08);
   }
 }
 
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
 @layer base {
   * {
     @apply border-border;
@@ -92,6 +164,11 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, var(--orb-1) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, var(--orb-2) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, var(--orb-3) 0%, transparent 70%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -99,25 +176,390 @@
   }
 }
 
+/* ============================================================
+   UTILITIES
+   ============================================================ */
 @layer utilities {
+  /* Gradient text */
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: var(--hero-gradient);
   }
 
+  /* Hero gradient background */
   .bg-hero-gradient {
     background-image: var(--hero-gradient);
   }
 
+  /* Soft accent background */
   .bg-accent-soft {
     background-color: hsl(var(--accent) / 0.15);
   }
 
+  /* Card shadows — light: soft drop, dark: neon glow */
   .shadow-card {
-    box-shadow: 0 2px 20px -4px hsl(var(--primary) / 0.08), 0 1px 4px -1px hsl(var(--primary) / 0.05);
+    box-shadow:
+      0 2px 20px -4px hsl(var(--primary) / 0.10),
+      0 1px 4px -1px hsl(var(--primary) / 0.06);
   }
 
   .shadow-card-hover {
-    box-shadow: 0 8px 30px -6px hsl(var(--primary) / 0.15), 0 2px 8px -2px hsl(var(--primary) / 0.08);
+    box-shadow:
+      0 8px 32px -6px hsl(var(--primary) / 0.20),
+      0 2px 8px -2px hsl(var(--primary) / 0.10);
   }
+
+  /* Neon glow utilities (strong in dark, subtle in light) */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  /* Glassmorphism card */
+  .glass {
+    background: hsl(var(--card) / 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+
+  /* Dark mode: stronger glass */
+  .dark .glass {
+    background: hsl(var(--card) / 0.45);
+    border-color: hsl(var(--primary) / 0.15);
+  }
+
+  /* Neon border (dark mode only) */
+  .dark .neon-border {
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.15), inset 0 0 0 1px hsl(var(--primary) / 0.05);
+  }
+
+  /* Section wave shape (Image 1 style) */
+  .wave-bottom {
+    position: relative;
+  }
+  .wave-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 60px;
+    background: hsl(var(--background));
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  /* Animated gradient border */
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: calc(var(--radius) + 1px);
+    background: var(--hero-gradient);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gradient-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Floating animation */
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* Shimmer effect for loading/highlights */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--primary) / 0.08) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Scroll-triggered fade-up (use with Framer Motion or manually) */
+  .fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+  50%       { box-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 80px hsl(var(--primary) / 0.2); }
+}
+
+@keyframes orbFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(20px, -15px) scale(1.05); }
+  66%  { transform: translate(-10px, 10px) scale(0.98); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes neonFlicker {
+  0%, 100% { opacity: 1; }
+  92%       { opacity: 1; }
+  93%       { opacity: 0.85; }
+  94%       { opacity: 1; }
+  96%       { opacity: 0.9; }
+  98%       { opacity: 1; }
+}
+
+@keyframes borderSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   COMPONENT OVERRIDES
+   ============================================================ */
+
+/* Scrollbar — thin & styled */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.4);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.7);
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--primary) / 0.25);
+  color: hsl(var(--foreground));
+}
+
+/* ── Navbar ─────────────────────────────────────────────── */
+nav.sticky {
+  transition: box-shadow 0.3s, background 0.3s;
+}
+
+/* Light: white frosted glass */
+nav.sticky {
+  background: hsl(var(--card) / 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid hsl(var(--border) / 0.6);
+}
+
+/* Dark: deep dark frosted with subtle purple border */
+.dark nav.sticky {
+  background: hsl(var(--background) / 0.85);
+  border-bottom-color: hsl(var(--primary) / 0.15);
+  box-shadow: 0 1px 0 hsl(var(--primary) / 0.08), 0 4px 24px hsl(0 0% 0% / 0.3);
+}
+
+/* ── Hero section ───────────────────────────────────────── */
+/* Light: soft gradient blobs */
+.hero-bg-light {
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 20%, hsl(268 75% 55% / 0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, hsl(38 95% 58% / 0.10) 0%, transparent 60%),
+    hsl(var(--background));
+}
+
+/* Dark: deep space vibe with neon orbs */
+.dark .hero-bg-dark,
+.dark section:first-of-type {
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 15%, hsl(270 100% 68% / 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 5% 85%, hsl(290 100% 65% / 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, hsl(240 100% 65% / 0.06) 0%, transparent 60%);
+}
+
+/* ── Cards ──────────────────────────────────────────────── */
+/* Light: white with subtle shadow */
+.rounded-2xl.border.bg-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.rounded-2xl.border.bg-card:hover {
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.25);
+}
+
+/* Dark: glass with neon border on hover */
+.dark .rounded-2xl.border.bg-card {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+}
+.dark .rounded-2xl.border.bg-card:hover {
+  border-color: hsl(var(--primary) / 0.45);
+  box-shadow:
+    0 0 0 1px hsl(var(--primary) / 0.12),
+    0 8px 32px hsl(var(--primary) / 0.12),
+    0 0 60px hsl(var(--primary) / 0.05);
+  transform: translateY(-2px);
+}
+
+/* ── Buttons — hero variant ─────────────────────────────── */
+/* (tailwind variants are in button.tsx — these add extra polish) */
+button[class*="bg-hero-gradient"],
+a[class*="bg-hero-gradient"] {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+button[class*="bg-hero-gradient"]:hover,
+a[class*="bg-hero-gradient"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px hsl(var(--primary) / 0.35);
+}
+.dark button[class*="bg-hero-gradient"]:hover,
+.dark a[class*="bg-hero-gradient"]:hover {
+  box-shadow: 0 0 30px hsl(var(--primary) / 0.5), 0 8px 24px hsl(var(--primary) / 0.3);
+  animation: neonFlicker 3s ease-in-out infinite;
+}
+
+/* ── Trust tags / badges ────────────────────────────────── */
+.dark [class*="bg-primary/10"] {
+  background: hsl(var(--primary) / 0.12);
+  border: 1px solid hsl(var(--primary) / 0.2);
+}
+
+/* ── Gradient section backgrounds ──────────────────────── */
+/* Light: subtle soft purple section */
+.bg-card\/50 {
+  background: hsl(var(--card) / 0.5);
+}
+
+/* Dark: deeper section with micro-glow */
+.dark .bg-card\/50 {
+  background: hsl(var(--card) / 0.7);
+  border-top: 1px solid hsl(var(--primary) / 0.06);
+  border-bottom: 1px solid hsl(var(--primary) / 0.06);
+}
+
+/* ── DSAPathBot chat window ─────────────────────────────── */
+/* Dark: neon chat header */
+.dark .fixed.bottom-24 [class*="from-violet-600"] {
+  background: linear-gradient(135deg, hsl(270 100% 50%), hsl(290 100% 55%));
+  box-shadow: 0 4px 20px hsl(270 100% 60% / 0.3);
+}
+
+/* ── Step icons (HowItWorks) ────────────────────────────── */
+/* Dark: glowing purple icons */
+.dark [class*="bg-hero-gradient"].rounded-2xl {
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.4), 0 4px 12px hsl(var(--primary) / 0.2);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* ── Progress bar ──────────────────────────────────────── */
+.dark [role="progressbar"] > div {
+  background: var(--hero-gradient);
+  box-shadow: 0 0 8px hsl(var(--primary) / 0.6);
+}
+
+/* ── Inputs ─────────────────────────────────────────────── */
+.dark input, .dark textarea {
+  background: hsl(var(--input));
+  border-color: hsl(var(--border));
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.dark input:focus, .dark textarea:focus {
+  border-color: hsl(var(--primary) / 0.6);
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.15), 0 0 12px hsl(var(--primary) / 0.1);
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.dark footer {
+  background: hsl(var(--background));
+  border-top-color: hsl(var(--primary) / 0.12);
+}
+
+/* ── Text gradient (neon in dark) ───────────────────────── */
+.dark .text-gradient {
+  background-image: linear-gradient(135deg, hsl(270 100% 75%) 0%, hsl(290 100% 72%) 50%, hsl(310 100% 70%) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px hsl(270 100% 68% / 0.4));
+}
+
+/* ── Comparison section cards ─────────────────────────── */
+.dark [class*="from-violet-500"] {
+  box-shadow: 0 4px 24px hsl(270 100% 60% / 0.3);
+}
+.dark [class*="from-amber-400"] {
+  box-shadow: 0 4px 24px hsl(38 95% 58% / 0.25);
+}
+
+/* ── Animated background orbs (body-level) ─────────────── */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  animation: orbFloat 12s ease-in-out infinite;
+}
+
+body::before {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  right: -200px;
+  background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+}
+
+body::after {
+  width: 500px;
+  height: 500px;
+  bottom: -150px;
+  left: -150px;
+  background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+  animation-delay: -6s;
+  animation-duration: 16s;
+}
+
+/* ── Smooth theme transition ───────────────────────────── */
+*, *::before, *::after {
+  transition-property: background-color, border-color, box-shadow, color;
+  transition-duration: 300ms;
+  transition-timing-function: ease;
+}
+
+/* Don't transition transforms & layout */
+*:where(button, a, [role="button"]) {
+  transition-property: background-color, border-color, box-shadow, color, transform, opacity;
+}
+
+/* ── Loading spinner ────────────────────────────────────── */
+.dark .animate-spin.text-primary {
+  filter: drop-shadow(0 0 6px hsl(var(--primary) / 0.7));
 }

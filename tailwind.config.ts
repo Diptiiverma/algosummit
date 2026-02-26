@@ -14,8 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        // Outfit: geometric, modern, personality (replaces Space Grotesk)
+        heading: ['"Outfit"', 'system-ui', 'sans-serif'],
+        // Plus Jakarta Sans: clean, premium body font (replaces Inter)
+        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -72,6 +74,19 @@ export default {
         sm: "calc(var(--radius) - 4px)",
         xl: "calc(var(--radius) + 4px)",
         "2xl": "calc(var(--radius) + 8px)",
+        "3xl": "calc(var(--radius) + 16px)",
+      },
+      backgroundImage: {
+        "hero-gradient": "var(--hero-gradient)",
+        "section-gradient": "var(--section-gradient)",
+      },
+      boxShadow: {
+        "card": "0 2px 20px -4px hsl(var(--primary) / 0.10), 0 1px 4px -1px hsl(var(--primary) / 0.06)",
+        "card-hover": "0 8px 32px -6px hsl(var(--primary) / 0.20), 0 2px 8px -2px hsl(var(--primary) / 0.10)",
+        "glow-sm": "0 0 20px hsl(var(--primary) / 0.25)",
+        "glow-md": "0 0 40px hsl(var(--primary) / 0.35), 0 0 80px hsl(var(--primary) / 0.15)",
+        "glow-lg": "0 0 60px hsl(var(--primary) / 0.45), 0 0 120px hsl(var(--primary) / 0.20)",
+        "neon": "0 0 10px hsl(var(--primary) / 0.8), 0 0 30px hsl(var(--primary) / 0.5), 0 0 60px hsl(var(--primary) / 0.2)",
       },
       keyframes: {
         "accordion-down": {
@@ -86,16 +101,60 @@ export default {
           from: { opacity: "0", transform: "translateY(20px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
         "float": {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
+        },
+        "float-slow": {
+          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+          "50%": { transform: "translateY(-16px) rotate(2deg)" },
+        },
+        "pulse-glow": {
+          "0%, 100%": { boxShadow: "0 0 20px hsl(var(--primary) / 0.3)" },
+          "50%": { boxShadow: "0 0 40px hsl(var(--primary) / 0.6), 0 0 80px hsl(var(--primary) / 0.2)" },
+        },
+        "slide-in-right": {
+          from: { opacity: "0", transform: "translateX(24px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        "scale-in": {
+          from: { opacity: "0", transform: "scale(0.95)" },
+          to: { opacity: "1", transform: "scale(1)" },
+        },
+        "shimmer": {
+          "0%": { backgroundPosition: "200% 0" },
+          "100%": { backgroundPosition: "-200% 0" },
+        },
+        "orb-float": {
+          "0%": { transform: "translate(0, 0) scale(1)" },
+          "33%": { transform: "translate(20px, -15px) scale(1.05)" },
+          "66%": { transform: "translate(-10px, 10px) scale(0.98)" },
+          "100%": { transform: "translate(0, 0) scale(1)" },
+        },
+        "neon-flicker": {
+          "0%, 90%, 100%": { opacity: "1" },
+          "92%": { opacity: "0.85" },
+          "94%": { opacity: "1" },
+          "96%": { opacity: "0.9" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-up": "fade-up 0.5s ease-out forwards",
+        "fade-in": "fade-in 0.4s ease-out forwards",
         "float": "float 3s ease-in-out infinite",
+        "float-slow": "float-slow 6s ease-in-out infinite",
+        "pulse-glow": "pulse-glow 3s ease-in-out infinite",
+        "slide-in-right": "slide-in-right 0.4s ease-out forwards",
+        "scale-in": "scale-in 0.3s ease-out forwards",
+        "shimmer": "shimmer 2.5s linear infinite",
+        "orb-float": "orb-float 12s ease-in-out infinite",
+        "neon-flicker": "neon-flicker 4s ease-in-out infinite",
       },
     },
   },
