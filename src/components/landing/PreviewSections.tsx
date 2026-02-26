@@ -173,7 +173,7 @@ function NotesHubCard() {
 export default function PreviewSections() {
   return (
     <>
-      <section className="py-20" id="topic-wise">
+      <section className="py-20 overflow-hidden" id="topic-wise">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -191,13 +191,12 @@ export default function PreviewSections() {
               Master each data structure and algorithm individually with curated problem sets
             </p>
           </motion.div>
-
-          {/* Horizontal slider */}
-          <Slider />
         </div>
+
+        <Slider />
       </section>
 
-      <section className="py-20 bg-card/50" id="pattern-wise">
+      <section className="py-20 bg-card/50 overflow-hidden" id="pattern-wise">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -215,16 +214,9 @@ export default function PreviewSections() {
               Crack interviews faster by mastering recurring problem-solving patterns
             </p>
           </motion.div>
-
-          <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              <ProblemSetCard />
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              <NotesHubCard />
-            </motion.div>
-          </div>
         </div>
+
+        <PatternSlider />
       </section>
     </>
   );
@@ -275,8 +267,12 @@ function Slider() {
     <div className="relative">
       <div
         ref={ref}
-        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth gap-4 pb-2"
-        style={{ scrollbarWidth: "none" } as React.CSSProperties}
+        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth gap-4 pb-4"
+        style={{
+          scrollbarWidth: "none",
+          paddingLeft: "max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem))",
+          paddingRight: "max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem))",
+        } as React.CSSProperties}
       >
         {items.map((t, i) => (
           <motion.div
@@ -285,7 +281,7 @@ function Slider() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.05 }}
-            className="snap-start shrink-0 w-[280px] sm:w-[320px] rounded-2xl border border-border/50 bg-card p-6 shadow-card"
+            className="snap-start shrink-0 w-[260px] sm:w-[300px] rounded-2xl border border-border/50 bg-card p-6 shadow-card"
           >
             <div className="mb-2 font-heading text-lg font-bold">{t.title}</div>
             <div className="mb-6 text-sm text-muted-foreground">Learn from Basics to Advanced</div>
@@ -296,18 +292,140 @@ function Slider() {
         ))}
       </div>
 
-      {/* Fade edges */}
-      <div
-        className="pointer-events-none absolute left-0 top-0 h-full w-16"
-        style={{ background: "linear-gradient(to right, hsl(var(--background)) 70%, transparent)" }}
-      />
-      <div
-        className="pointer-events-none absolute right-0 top-0 h-full w-16"
-        style={{ background: "linear-gradient(to left, hsl(var(--background)) 70%, transparent)" }}
-      />
+      {canLeft && (
+        <div
+          className="pointer-events-none absolute left-0 top-0 h-[calc(100%-44px)] w-16"
+          style={{ background: "linear-gradient(to right, hsl(var(--background)) 60%, transparent)" }}
+        />
+      )}
+      {canRight && (
+        <div
+          className="pointer-events-none absolute right-0 top-0 h-[calc(100%-44px)] w-16"
+          style={{ background: "linear-gradient(to left, hsl(var(--background)) 60%, transparent)" }}
+        />
+      )}
 
-      {/* Controls */}
-      <div className="mt-3 flex justify-end gap-2">
+      <div
+        className="mt-3 flex justify-end gap-2"
+        style={{ paddingRight: "max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem))" }}
+      >
+        <Button variant="outline" size="icon" disabled={!canLeft} onClick={() => scrollByAmount(-360)}>
+          <ArrowLeft className="h-4 w-4" />
+        </Button>
+        <Button variant="outline" size="icon" disabled={!canRight} onClick={() => scrollByAmount(360)}>
+          <ArrowRight className="h-4 w-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function PatternSlider() {
+  const items = [
+    { title: "Two Pointers", slug: "two-pointers" },
+    { title: "Fast and Slow Pointers", slug: "fast-and-slow-pointers" },
+    { title: "Sliding Window", slug: "sliding-window" },
+    { title: "Intervals", slug: "intervals" },
+    { title: "Linked List: In-Place Manipulation", slug: "linked-list-in-place-manipulati" },
+    { title: "Heaps", slug: "heaps" },
+    { title: "K-way Merge", slug: "k-way-merge" },
+    { title: "Top K Elements", slug: "top-k-elements" },
+    { title: "Binary Search", slug: "binary-search" },
+    { title: "Subsets", slug: "subsets" },
+    { title: "Greedy Programming", slug: "greedy-programming" },
+    { title: "Backtracking", slug: "backtracking" },
+    { title: "Dynamic Programming", slug: "dynamic-programming" },
+    { title: "Cyclic Sort", slug: "cyclic-sort" },
+    { title: "Topological Sort", slug: "topological-sort" },
+    { title: "Sort and Search", slug: "sort-and-search" },
+    { title: "Matrices", slug: "matrices" },
+    { title: "Stacks", slug: "stacks" },
+    { title: "Graphs", slug: "graphs" },
+    { title: "Tree Depth-First Search", slug: "tree-depth-first-search" },
+    { title: "Tree Breadth-First Search", slug: "tree-breadth-first-search" },
+    { title: "Trie", slug: "trie" },
+    { title: "HashMaps", slug: "hashmaps" },
+    { title: "Union Find", slug: "union-find" },
+    { title: "Custom Data Structures", slug: "custom-data-structures" },
+    { title: "Bitwise Manipulation", slug: "bitwise-manipulation" },
+    { title: "Math & Geometry", slug: "math-and-geometry" },
+    { title: "Segment Trees", slug: "segment-trees" },
+    { title: "Prefix Sum", slug: "prefix-sum" },
+  ];
+
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(true);
+
+  const update = () => {
+    const el = ref.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanLeft(scrollLeft > 0);
+    setCanRight(scrollLeft + clientWidth < scrollWidth - 1);
+  };
+
+  useEffect(() => {
+    update();
+    const el = ref.current;
+    if (!el) return;
+    el.addEventListener("scroll", update, { passive: true });
+    return () => el.removeEventListener("scroll", update);
+  }, []);
+
+  const scrollByAmount = (amount: number) => {
+    ref.current?.scrollBy({ left: amount, behavior: "smooth" });
+  };
+
+  return (
+    <div className="relative">
+      <div
+        ref={ref}
+        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth gap-4 pb-4"
+        style={{
+          scrollbarWidth: "none",
+          paddingLeft: "max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem))",
+          paddingRight: "max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem))",
+        } as React.CSSProperties}
+      >
+        {items.map((t, i) => (
+          <motion.div
+            key={t.slug}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.04 }}
+            className="snap-start shrink-0 w-[260px] sm:w-[300px] rounded-2xl border border-border/50 bg-card p-6 shadow-card"
+          >
+            <div className="mb-1 text-xs font-semibold text-accent-foreground uppercase tracking-wide">
+              Pattern {i + 1}
+            </div>
+            <div className="mb-2 font-heading text-lg font-bold">{t.title}</div>
+            <div className="mb-6 text-sm text-muted-foreground">Master the pattern</div>
+            <a href={`/patterns/${t.slug}`} className="inline-block w-full">
+              <Button variant="outline" className="w-full">Start Learning</Button>
+            </a>
+          </motion.div>
+        ))}
+      </div>
+
+      {canLeft && (
+        <div
+          className="pointer-events-none absolute left-0 top-0 h-[calc(100%-44px)] w-16"
+          style={{ background: "linear-gradient(to right, hsl(var(--card)) 60%, transparent)" }}
+        />
+      )}
+      {canRight && (
+        <div
+          className="pointer-events-none absolute right-0 top-0 h-[calc(100%-44px)] w-16"
+          style={{ background: "linear-gradient(to left, hsl(var(--card)) 60%, transparent)" }}
+        />
+      )}
+
+      <div
+        className="mt-3 flex justify-end gap-2"
+        style={{ paddingRight: "max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem))" }}
+      >
         <Button variant="outline" size="icon" disabled={!canLeft} onClick={() => scrollByAmount(-360)}>
           <ArrowLeft className="h-4 w-4" />
         </Button>
