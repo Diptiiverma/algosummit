@@ -8,6 +8,7 @@ import WhyNotesSection from "@/components/landing/WhyNotesSection";
 import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import ContactAndCTA from "@/components/landing/ContactAndCTA";
 import Footer from "@/components/landing/Footer";
+import DSAPathBot from "@/components/DSAPathBot";
 
 const Index = () => {
   return (
@@ -24,6 +25,7 @@ const Index = () => {
         <ContactAndCTA />
       </main>
       <Footer />
+      <DSAPathBot />
     </div>
   );
 };

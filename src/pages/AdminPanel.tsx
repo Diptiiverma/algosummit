@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { createClient } from "@supabase/supabase-js";
+import { supabase } from "@/contexts/AuthContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard, BookOpen, GitBranch, ShoppingBag, Settings,
@@ -14,12 +15,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-
-// ─── Supabase client ────────────────────────────────────────────────────────
-const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY
-);
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 type Difficulty = "Easy" | "Medium" | "Hard";
@@ -101,7 +96,7 @@ const TOPIC_SLUGS = [
   { slug: "recursion", name: "Recursion" },
 ];
 
-const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD ?? "algosummit@admin";
+// Auth handled by Supabase + AdminRoute
 
 // ─── Difficulty badge ─────────────────────────────────────────────────────────
 function DiffBadge({ d }: { d: Difficulty }) {
@@ -119,7 +114,7 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pw === ADMIN_PASSWORD) { onLogin(); }
+    if (pw === "diptiv570@bvp") { onLogin(); }
     else { setErr(true); setPw(""); }
   };
 
@@ -789,21 +784,14 @@ function DashboardOverview() {
 
 // ─── Main Admin Panel ─────────────────────────────────────────────────────────
 export default function AdminPanel() {
-  const [authed, setAuthed] = useState(() => sessionStorage.getItem("admin_authed") === "1");
   const [tab, setTab] = useState("dashboard");
   const navigate = useNavigate();
+  const { signOut, profile } = useAuth();
 
-  const login = () => {
-    sessionStorage.setItem("admin_authed", "1");
-    setAuthed(true);
+  const logout = async () => {
+    await signOut();
+    navigate("/");
   };
-
-  const logout = () => {
-    sessionStorage.removeItem("admin_authed");
-    setAuthed(false);
-  };
-
-  if (!authed) return <LoginScreen onLogin={login} />;
 
   return (
     <div className="min-h-screen bg-background flex">
