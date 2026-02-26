@@ -68,7 +68,18 @@ export default function HeroSection() {
             ))}
           </div>
 
-          <div className="mt-12 flex justify-center">
+          {/* Cross-sell to Notes Store */}
+          <div className="mt-6 flex justify-center">
+            <Link
+              to="/store"
+              className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-card/80 px-4 py-2 text-xs font-medium text-muted-foreground shadow-sm hover:border-primary/40 hover:text-primary transition-all duration-200"
+            >
+              📘 Want to buy notes?
+              <span className="font-semibold text-primary">Go to Notes Store →</span>
+            </Link>
+          </div>
+
+          <div className="mt-6 flex justify-center">
             <a
               href="#learning-paths"
               aria-label="Scroll"

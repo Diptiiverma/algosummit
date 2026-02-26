@@ -14,6 +14,7 @@ import Signup from "@/pages/Signup";
 import Dashboard from "@/pages/Dashboard";
 import AdminPanel from "@/pages/AdminPanel";
 import PatternPage from "@/pages/PatternPage";
+import Store from "@/pages/Store";
 // import TopicPage from "@/pages/TopicPage"; // add when ready
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ export default function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
               <Route path="/patterns/:slug" element={<PatternPage />} />
+              <Route path="/store" element={<Store />} />
 
               {/* Protected: logged-in users */}
               <Route
