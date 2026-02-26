@@ -141,14 +141,16 @@ export default function HeroSection() {
             {/* Notes store cross-sell */}
             <motion.div
               variants={itemVariants}
-              className="mt-6 flex justify-center md:justify-start"
+              className="mt-6 flex justify-center"
             >
               <Link
                 to="/store"
-                className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-card/80 px-4 py-2 text-xs font-medium text-muted-foreground shadow-sm transition-all duration-200 hover:border-primary/40 hover:text-primary hover:shadow-card"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-primary/40 bg-primary/8 px-5 py-2.5 text-sm font-semibold text-primary shadow-md ring-2 ring-primary/10 transition-all duration-200 hover:border-primary hover:bg-primary/15 hover:shadow-lg hover:scale-105"
+                style={{ background: "hsl(var(--primary) / 0.08)" }}
               >
-                📘 Want to buy notes?
-                <span className="font-semibold text-primary">Go to Notes Store →</span>
+                <span className="text-base">📘</span>
+                <span className="text-muted-foreground font-medium">Want to buy notes?</span>
+                <span className="font-bold text-primary underline underline-offset-2">Go to Notes Store →</span>
               </Link>
             </motion.div>
 
@@ -172,16 +174,13 @@ export default function HeroSection() {
           className="mt-8 flex justify-center"
         >
           <a
-            href="#learning-paths"
+            href="#comparison"
             aria-label="Scroll down"
             onClick={(e) => {
               e.preventDefault();
-              const el = document.getElementById("learning-paths");
+              const el = document.getElementById("comparison");
               if (!el) return;
-              const rect = el.getBoundingClientRect();
-              const navbarOffset = 80;
-              const targetY = window.scrollY + rect.top - (window.innerHeight / 2 - rect.height / 2) - navbarOffset;
-              window.scrollTo({ top: Math.max(targetY, 0), behavior: "smooth" });
+              window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" });
             }}
             className="text-muted-foreground transition-colors hover:text-primary"
           >

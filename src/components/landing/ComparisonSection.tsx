@@ -112,7 +112,7 @@ function LearningCard({ path }: { path: typeof learningPaths[0] }) {
 
 export default function ComparisonSection() {
   return (
-    <section className="py-20">
+    <section className="py-20" id="comparison">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
