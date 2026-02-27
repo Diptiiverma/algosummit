@@ -224,17 +224,22 @@ export default function PreviewSections() {
 
 function Slider() {
   const items = [
-              { title: "Array", slug: "array" },
-              { title: "String", slug: "string" },
-              { title: "Linked List", slug: "linked-list" },
-              { title: "Stack", slug: "stack" },
-              { title: "Queue", slug: "queue" },
-              { title: "Heap", slug: "heap" },
-              { title: "Binary Search", slug: "binary-search" },
-              { title: "Tree", slug: "tree" },
-              { title: "Graph", slug: "graph" },
-              { title: "Dynamic Programming", slug: "dp" },
-              { title: "Recursion", slug: "recursion" },
+    { title: "Arrays", slug: "array" },
+    { title: "Strings", slug: "string" },
+    { title: "2D Arrays", slug: "2d-arrays" },
+    { title: "Searching & Sorting", slug: "searching-sorting" },
+    { title: "Backtracking", slug: "backtracking" },
+    { title: "Linked List", slug: "linked-list" },
+    { title: "Stacks & Queues", slug: "stacks-queues" },
+    { title: "Greedy", slug: "greedy" },
+    { title: "Binary Trees", slug: "binary-trees" },
+    { title: "Binary Search Trees", slug: "bst" },
+    { title: "Heaps & Hashing", slug: "heaps-hashing" },
+    { title: "Graphs", slug: "graphs" },
+    { title: "Tries", slug: "tries" },
+    { title: "DP", slug: "dp" },
+    { title: "Bit Manipulation", slug: "bit-manipulation" },
+    { title: "Segment Trees", slug: "segment-trees" },
   ];
   const ref = useRef<HTMLDivElement | null>(null);
   const [canLeft, setCanLeft] = useState(false);
@@ -244,17 +249,25 @@ function Slider() {
     const el = ref.current;
     if (!el) return;
     const { scrollLeft, scrollWidth, clientWidth } = el;
-    setCanLeft(scrollLeft > 0);
-    setCanRight(scrollLeft + clientWidth < scrollWidth - 1);
+    const EPS = 2; // tolerance for sub-pixel offsets
+    setCanLeft(scrollLeft > EPS);
+    setCanRight(scrollLeft + clientWidth < scrollWidth - EPS);
   };
 
   useEffect(() => {
-    update();
     const el = ref.current;
-    if (!el) return;
     const handler = () => update();
-    el.addEventListener("scroll", handler, { passive: true });
-    return () => el.removeEventListener("scroll", handler);
+    // Run after mount and layout
+    requestAnimationFrame(update);
+    const t = setTimeout(update, 300);
+    // Listen to scroll and resize
+    el?.addEventListener("scroll", handler, { passive: true });
+    window.addEventListener("resize", handler, { passive: true } as any);
+    return () => {
+      clearTimeout(t);
+      el?.removeEventListener("scroll", handler);
+      window.removeEventListener("resize", handler as any);
+    };
   }, []);
 
   const scrollByAmount = (amount: number) => {
@@ -283,8 +296,11 @@ function Slider() {
             transition={{ delay: i * 0.05 }}
             className="snap-start shrink-0 w-[260px] sm:w-[300px] rounded-2xl border border-border/50 bg-card p-6 shadow-card"
           >
+            <div className="mb-1 text-xs font-semibold text-accent-foreground uppercase tracking-wide">
+              Topic {i + 1}
+            </div>
             <div className="mb-2 font-heading text-lg font-bold">{t.title}</div>
-            <div className="mb-6 text-sm text-muted-foreground">Learn from Basics to Advanced</div>
+            <div className="mb-6 text-sm text-muted-foreground">Master the topic</div>
             <a href={`/topics/${t.slug}`} className="inline-block w-full">
               <Button variant="outline" className="w-full">Start Learning</Button>
             </a>
@@ -292,30 +308,25 @@ function Slider() {
         ))}
       </div>
 
+      {/* Edge fades removed per request */}
       {canLeft && (
-        <div
-          className="pointer-events-none absolute left-0 top-0 h-[calc(100%-44px)] w-16"
-          style={{ background: "linear-gradient(to right, hsl(var(--background)) 60%, transparent)" }}
-        />
+        <button
+          aria-label="Scroll left"
+          onClick={() => scrollByAmount(-360)}
+          className="group absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/3 rounded-full border border-border/50 bg-card/70 backdrop-blur-md shadow-lg w-10 h-10 flex items-center justify-center transition-transform hover:scale-110 hover:shadow-xl"
+        >
+          <ArrowLeft className="h-5 w-5 text-foreground/80 group-hover:text-foreground" />
+        </button>
       )}
       {canRight && (
-        <div
-          className="pointer-events-none absolute right-0 top-0 h-[calc(100%-44px)] w-16"
-          style={{ background: "linear-gradient(to left, hsl(var(--background)) 60%, transparent)" }}
-        />
+        <button
+          aria-label="Scroll right"
+          onClick={() => scrollByAmount(360)}
+          className="group absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/3 rounded-full border border-border/50 bg-card/70 backdrop-blur-md shadow-lg w-10 h-10 flex items-center justify-center transition-transform hover:scale-110 hover:shadow-xl"
+        >
+          <ArrowRight className="h-5 w-5 text-foreground/80 group-hover:text-foreground" />
+        </button>
       )}
-
-      <div
-        className="mt-3 flex justify-end gap-2"
-        style={{ paddingRight: "max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem))" }}
-      >
-        <Button variant="outline" size="icon" disabled={!canLeft} onClick={() => scrollByAmount(-360)}>
-          <ArrowLeft className="h-4 w-4" />
-        </Button>
-        <Button variant="outline" size="icon" disabled={!canRight} onClick={() => scrollByAmount(360)}>
-          <ArrowRight className="h-4 w-4" />
-        </Button>
-      </div>
     </div>
   );
 }
@@ -361,16 +372,23 @@ function PatternSlider() {
     const el = ref.current;
     if (!el) return;
     const { scrollLeft, scrollWidth, clientWidth } = el;
-    setCanLeft(scrollLeft > 0);
-    setCanRight(scrollLeft + clientWidth < scrollWidth - 1);
+    const EPS = 2;
+    setCanLeft(scrollLeft > EPS);
+    setCanRight(scrollLeft + clientWidth < scrollWidth - EPS);
   };
 
   useEffect(() => {
-    update();
     const el = ref.current;
-    if (!el) return;
-    el.addEventListener("scroll", update, { passive: true });
-    return () => el.removeEventListener("scroll", update);
+    const handler = () => update();
+    requestAnimationFrame(update);
+    const t = setTimeout(update, 300);
+    el?.addEventListener("scroll", handler, { passive: true });
+    window.addEventListener("resize", handler, { passive: true } as any);
+    return () => {
+      clearTimeout(t);
+      el?.removeEventListener("scroll", handler);
+      window.removeEventListener("resize", handler as any);
+    };
   }, []);
 
   const scrollByAmount = (amount: number) => {
@@ -409,30 +427,25 @@ function PatternSlider() {
         ))}
       </div>
 
+      {/* Edge fades removed per request */}
       {canLeft && (
-        <div
-          className="pointer-events-none absolute left-0 top-0 h-[calc(100%-44px)] w-16"
-          style={{ background: "linear-gradient(to right, hsl(var(--card)) 60%, transparent)" }}
-        />
+        <button
+          aria-label="Scroll left"
+          onClick={() => scrollByAmount(-360)}
+          className="group absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/3 rounded-full border border-border/50 bg-card/70 backdrop-blur-md shadow-lg w-10 h-10 flex items-center justify-center transition-transform hover:scale-110 hover:shadow-xl"
+        >
+          <ArrowLeft className="h-5 w-5 text-foreground/80 group-hover:text-foreground" />
+        </button>
       )}
       {canRight && (
-        <div
-          className="pointer-events-none absolute right-0 top-0 h-[calc(100%-44px)] w-16"
-          style={{ background: "linear-gradient(to left, hsl(var(--card)) 60%, transparent)" }}
-        />
+        <button
+          aria-label="Scroll right"
+          onClick={() => scrollByAmount(360)}
+          className="group absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/3 rounded-full border border-border/50 bg-card/70 backdrop-blur-md shadow-lg w-10 h-10 flex items-center justify-center transition-transform hover:scale-110 hover:shadow-xl"
+        >
+          <ArrowRight className="h-5 w-5 text-foreground/80 group-hover:text-foreground" />
+        </button>
       )}
-
-      <div
-        className="mt-3 flex justify-end gap-2"
-        style={{ paddingRight: "max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem))" }}
-      >
-        <Button variant="outline" size="icon" disabled={!canLeft} onClick={() => scrollByAmount(-360)}>
-          <ArrowLeft className="h-4 w-4" />
-        </Button>
-        <Button variant="outline" size="icon" disabled={!canRight} onClick={() => scrollByAmount(360)}>
-          <ArrowRight className="h-4 w-4" />
-        </Button>
-      </div>
     </div>
   );
 }
