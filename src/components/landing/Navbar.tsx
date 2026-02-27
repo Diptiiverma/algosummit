@@ -2,18 +2,23 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "@/components/Logo";
 import { Switch } from "@/components/ui/switch";
 import { useTheme } from "next-themes";
 
-const navLinks = [
-  { label: "Topic-Wise DSA", href: "#topic-wise" },
-  { label: "Pattern-Wise DSA", href: "#pattern-wise" },
+const otherLinks = [
   { label: "Notes Store", href: "/store" },
-  { label: "Why My Notes", href: "#why-notes" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+  { label: "Why My Notes", href: "/#why-notes" },
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -30,12 +35,27 @@ export default function Navbar() {
 
         {/* Desktop */}
         <div className="hidden items-center gap-1 lg:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
+          <a
+            href="/#learning-paths"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Learn
+          </a>
+          <DropdownMenu>
+            <DropdownMenuTrigger className="rounded-lg px-1 py-2 text-muted-foreground hover:text-foreground">
+              <ChevronDown className="h-4 w-4" aria-label="Open learning menu" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem asChild>
+                <a href="/#topic-wise">Topic-Wise DSA</a>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <a href="/#pattern-wise">Pattern-Wise DSA</a>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {otherLinks.map((link) => (
+            <a key={link.href} href={link.href} className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {link.label}
             </a>
           ))}
@@ -76,7 +96,22 @@ export default function Navbar() {
             className="overflow-hidden border-t border-border/50 bg-card lg:hidden"
           >
             <div className="container flex flex-col gap-1 py-4">
-              {navLinks.map((link) => (
+              <div className="rounded-lg px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Learn</div>
+              <a
+                href="/#topic-wise"
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                Topic-Wise DSA
+              </a>
+              <a
+                href="/#pattern-wise"
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                Pattern-Wise DSA
+              </a>
+              {otherLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}

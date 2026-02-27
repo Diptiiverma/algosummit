@@ -34,7 +34,7 @@ function StarShape({ size }: { size: number }) {
 
 export default function HeroIllustration({ className }: Props) {
   const candidates = useMemo(
-    () => ["/Hero.jpg", "/Hero.png", "/hero.png", "/hero.webp", "/hero.jpg", "/hero-name.png", "/hero_illustration.png"],
+    () => ["/hero.png", "/hero.webp", "/hero.jpg", "/placeholder.svg"],
     []
   );
   const [index, setIndex] = useState(0);
@@ -57,6 +57,9 @@ export default function HeroIllustration({ className }: Props) {
       <motion.img
         src={candidates[index]}
         alt="AlgoSummit hero illustration"
+        loading="eager"
+        decoding="async"
+        draggable={false}
         className="w-full object-contain drop-shadow-2xl"
         style={{
           mixBlendMode: "normal",

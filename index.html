@@ -17,10 +17,34 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Lovable" />
     <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <link rel="preload" as="image" href="/hero.png" fetchpriority="high" />
   </head>
 
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        const OFFSET = 80;
+        function tryScrollTo(id) {
+          const el = document.getElementById(id);
+          if (!el) return false;
+          const top = el.getBoundingClientRect().top + window.scrollY - OFFSET;
+          window.scrollTo({ top, behavior: "smooth" });
+          return true;
+        }
+        function handleHash() {
+          const id = decodeURIComponent(location.hash.slice(1));
+          if (!id) return;
+          let attempts = 30;
+          (function retry() {
+            if (tryScrollTo(id)) return;
+            if (attempts-- > 0) requestAnimationFrame(retry);
+          })();
+        }
+        window.addEventListener("hashchange", handleHash);
+        window.addEventListener("load", handleHash);
+      })();
+    </script>
   </body>
 </html>

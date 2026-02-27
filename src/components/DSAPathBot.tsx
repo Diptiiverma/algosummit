@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles, ArrowRight, RotateCcw, Send } from "lucide-react";
 
@@ -15,32 +15,33 @@ interface Message {
 const flow = [
   {
     key: "level",
-    botMessage: "Hey! 👋 I'm your DSA guide.\n\nFirst — what's your current level?",
+    botMessage:
+      "Hey 👋 I’m your personal DSA path guide.\nFirst — where do you stand right now?",
     options: [
-      { label: "🌱 Beginner — just started DSA", value: "beginner" },
-      { label: "📘 Know basics, stuck on medium", value: "intermediate" },
-      { label: "🎯 Actively preparing for interviews", value: "interview" },
-      { label: "🔥 Solved 200+ problems already", value: "advanced" },
+      { label: "🌱 Beginner — exploring DSA for the first time", value: "beginner" },
+      { label: "📘 Know basics — but struggle on medium problems", value: "intermediate" },
+      { label: "🎯 Interview focused — preparing seriously", value: "interview" },
+      { label: "🔥 Advanced — solved 200+ problems consistently", value: "advanced" },
     ],
   },
   {
     key: "goal",
-    botMessage: "Got it! And what's your main goal?",
+    botMessage: "Now tell me — what’s your primary focus right now?",
     options: [
-      { label: "🏗️ Build strong fundamentals", value: "fundamentals" },
-      { label: "💼 Crack product-based interviews", value: "crack_interview" },
-      { label: "⚡ Improve problem-solving speed", value: "speed" },
-      { label: "🏆 Competitive programming", value: "cp" },
+      { label: "📚 Build rock-solid fundamentals", value: "fundamentals" },
+      { label: "💼 Crack product-based company interviews", value: "crack_interview" },
+      { label: "⚡ Boost problem-solving speed", value: "speed" },
+      { label: "🏆 Prepare for competitive programming", value: "cp" },
     ],
   },
   {
     key: "struggle",
-    botMessage: "Almost there! What's your biggest struggle right now?",
+    botMessage: "What’s the one thing that’s slowing your progress?",
     options: [
-      { label: "🗺️ Don't know which topic to study", value: "no_direction" },
-      { label: "🔍 Can't recognize patterns in problems", value: "no_pattern" },
-      { label: "📖 Understand theory but fail in practice", value: "theory_gap" },
-      { label: "😤 Get stuck on medium/hard problems", value: "stuck_medium" },
+      { label: "📍 Don’t know what to study next", value: "no_direction" },
+      { label: "🔍 Can’t recognize patterns in problems", value: "no_pattern" },
+      { label: "📖 Understand theory but struggle to apply", value: "theory_gap" },
+      { label: "😵 Get stuck on medium & hard questions", value: "stuck_medium" },
     ],
   },
 ];
@@ -111,6 +112,20 @@ export default function DSAPathBot() {
 
   const nextId = () => ++msgId.current;
 
+  const logoCandidates = useMemo(
+    () => [
+      "/chatbot_logo.png",
+      "/chatbot_logo.svg",
+      "/chatbot_logo.webp",
+      "/chatbot_logo.jpg",
+      "/chatbot_logo.jpeg",
+    ],
+    [],
+  );
+  const [logoIdx, setLogoIdx] = useState(0);
+  const onLogoError = () =>
+    setLogoIdx((i) => (i + 1 < logoCandidates.length ? i + 1 : i));
+
   // Auto-scroll
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -124,6 +139,19 @@ export default function DSAPathBot() {
       setStep(1);
     }
   }, [open]);
+
+  // Allow other components to request opening the bot
+  useEffect(() => {
+    const handler = () => setOpen(true);
+    window.addEventListener("open-path-bot", handler as EventListener);
+    return () => window.removeEventListener("open-path-bot", handler as EventListener);
+  }, []);
+
+  const prefaceForStep = (key?: string) => {
+    if (key === "goal") return "Great choice 👍";
+    if (key === "struggle") return "Almost there 👀";
+    return null;
+    };
 
   const addBotMessage = (
     text: string,
@@ -151,7 +179,15 @@ export default function DSAPathBot() {
 
     if (step < flow.length) {
       const next = flow[step];
-      setTimeout(() => addBotMessage(next.botMessage, next.options), 300);
+      const preface = prefaceForStep(next.key);
+      if (preface) {
+        setTimeout(() => {
+          addBotMessage(preface);
+          setTimeout(() => addBotMessage(next.botMessage, next.options), 600);
+        }, 300);
+      } else {
+        setTimeout(() => addBotMessage(next.botMessage, next.options), 300);
+      }
       setStep((s) => s + 1);
     } else {
       // Final recommendation
@@ -165,10 +201,22 @@ export default function DSAPathBot() {
             {
               id: nextId(),
               role: "bot",
-              text: `${rec.emoji} Based on your answers, I recommend:\n\n**${rec.title}**\n\n${rec.message}`,
+              text: "Based on what you’ve shared, here’s the smartest path for you:",
             },
           ]);
-          setDone(true);
+          setTyping(true);
+          setTimeout(() => {
+            setTyping(false);
+            setMessages((prev2) => [
+              ...prev2,
+              {
+                id: nextId(),
+                role: "bot",
+              text: `${rec.emoji} ${rec.title}\n\n${rec.message}`,
+              },
+            ]);
+            setDone(true);
+          }, 900);
         }, 1200);
       }, 300);
     }
@@ -203,28 +251,21 @@ export default function DSAPathBot() {
           )}
         </AnimatePresence>
 
-        <motion.button
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => setOpen((o) => !o)}
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-xl"
-        >
-          <AnimatePresence mode="wait">
-            {open ? (
-              <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}>
-                <X className="h-6 w-6" />
-              </motion.span>
-            ) : (
-              <motion.span key="bot" initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} className="text-2xl">
-                🤖
-              </motion.span>
-            )}
-          </AnimatePresence>
-          {/* Pulse ring */}
-          {!open && (
-            <span className="absolute inset-0 rounded-full bg-violet-400 animate-ping opacity-20" />
-          )}
-        </motion.button>
+        {!open && (
+          <button
+            onClick={() => setOpen(true)}
+            aria-label="Open DSA Path Bot"
+            className="transition-transform hover:scale-105 active:scale-95"
+          >
+            <img
+              src={logoCandidates[logoIdx]}
+              onError={onLogoError}
+              alt="Path Bot"
+              className="h-[72px] w-[72px] object-contain drop-shadow-xl"
+              draggable={false}
+            />
+          </button>
+        )}
       </div>
 
       {/* Chat Window */}
@@ -235,13 +276,11 @@ export default function DSAPathBot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
-            className="fixed bottom-24 right-6 z-50 w-[360px] max-h-[520px] flex flex-col rounded-2xl border border-border/50 bg-card shadow-2xl overflow-hidden"
+            className="fixed bottom-24 right-6 z-50 w-[400px] max-h-[620px] flex flex-col rounded-2xl border border-border/50 bg-card shadow-2xl overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center gap-3 bg-gradient-to-r from-violet-600 to-purple-700 px-4 py-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-xl">
-                🤖
-              </div>
+              <img src={logoCandidates[logoIdx]} onError={onLogoError} alt="Path Bot" className="h-9 w-9 object-contain" draggable={false} />
               <div>
                 <div className="font-heading text-sm font-bold text-white">DSA Path Guide</div>
                 <div className="flex items-center gap-1.5 text-xs text-white/70">
@@ -289,7 +328,6 @@ export default function DSAPathBot() {
                       </span>
                     ))}
                   </div>
-
                   {/* Options */}
                   {msg.options && (
                     <div className="mt-2 w-full space-y-1.5">
@@ -307,7 +345,6 @@ export default function DSAPathBot() {
                       ))}
                     </div>
                   )}
-
                   {/* CTA after recommendation */}
                   {done && msg.role === "bot" && !msg.options && msg === messages[messages.length - 1] && (
                     <motion.div

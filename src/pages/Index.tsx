@@ -18,11 +18,11 @@ const Index = () => {
         {/* 1. HOOK — Problem + Solution positioning */}
         <HeroSection />
 
-        {/* 2. CLARITY — Explain Topic vs Pattern difference BEFORE asking to choose */}
-        <ComparisonSection />
-
-        {/* 3. DECISION — Now user understands difference, path choice is meaningful */}
+        {/* 2. DECISION — Show learning paths immediately after hero */}
         <LearningPathSection />
+
+        {/* 3. CLARITY — Quick explanation AFTER path selection */}
+        <ComparisonSection />
 
         {/* 4. EXPLORATION — User dives into actual content structure */}
         <PreviewSections />

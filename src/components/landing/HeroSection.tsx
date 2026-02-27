@@ -94,7 +94,7 @@ export default function HeroSection() {
               variants={itemVariants}
               className="mb-8 text-lg text-muted-foreground md:text-xl"
             >
-              Structured roadmaps, handwritten notes, and curated practice to help you master DSA and crack interviews confidently.
+              Structured learning paths and premium handwritten notes to help you crack interviews.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -103,26 +103,29 @@ export default function HeroSection() {
               className="flex flex-col items-center justify-center gap-4 sm:flex-row md:justify-start"
             >
               <Button variant="hero" size="xl" asChild className="group relative overflow-hidden">
-                <a href="#topic-wise">
+                <a href="#learning-paths">
                   <span className="relative z-10 flex items-center gap-2">
-                    Explore Topic-Wise DSA
+                    Start Learning
                     <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </span>
                   {/* Shimmer overlay */}
                   <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-[shimmer_0.6s_ease]" />
                 </a>
               </Button>
-              <Button variant="outline" size="xl" asChild className="group">
-                <a href="#pattern-wise">
-                  Explore Pattern-Wise DSA
-                </a>
+              <Button variant="accent" size="xl" asChild className="group">
+                <Link to="/store">
+                  <span className="flex items-center gap-2">
+                    Explore Notes Store
+                    <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
               </Button>
             </motion.div>
 
             {/* Trust tags */}
             <motion.div
               variants={itemVariants}
-              className="mt-10 flex flex-wrap items-center justify-center gap-3 md:justify-start"
+              className="mt-6 flex items-center justify-center gap-2 md:justify-start flex-nowrap overflow-x-auto px-1"
             >
               {trustTags.map((tag, i) => (
                 <motion.div
@@ -130,29 +133,15 @@ export default function HeroSection() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.8 + i * 0.1, duration: 0.4 }}
-                  className="flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-medium shadow-card ring-1 ring-border/50"
+                  className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-xs md:text-sm font-medium shadow-card ring-1 ring-border/50 whitespace-nowrap"
                 >
-                  <CheckCircle className="h-4 w-4 text-success" />
+                  <CheckCircle className="h-3.5 w-3.5 md:h-4 md:w-4 text-success" />
                   {tag}
                 </motion.div>
               ))}
             </motion.div>
 
-            {/* Notes store cross-sell */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-6 flex justify-center"
-            >
-              <Link
-                to="/store"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-primary/40 bg-primary/8 px-5 py-2.5 text-sm font-semibold text-primary shadow-md ring-2 ring-primary/10 transition-all duration-200 hover:border-primary hover:bg-primary/15 hover:shadow-lg hover:scale-105"
-                style={{ background: "hsl(var(--primary) / 0.08)" }}
-              >
-                <span className="text-base">📘</span>
-                <span className="text-muted-foreground font-medium">Want to buy notes?</span>
-                <span className="font-bold text-primary underline underline-offset-2">Go to Notes Store →</span>
-              </Link>
-            </motion.div>
+            {/* Notes store cross-sell removed as per new CTA strategy */}
 
           </motion.div>
 
@@ -166,32 +155,7 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Scroll indicator — centered below full grid */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="mt-8 flex justify-center"
-        >
-          <a
-            href="#comparison"
-            aria-label="Scroll down"
-            onClick={(e) => {
-              e.preventDefault();
-              const el = document.getElementById("comparison");
-              if (!el) return;
-              window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" });
-            }}
-            className="text-muted-foreground transition-colors hover:text-primary"
-          >
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <ChevronDown className="h-6 w-6" />
-            </motion.div>
-          </a>
-        </motion.div>
+        {/* Scroll indicator removed */}
       </div>
     </section>
   );
