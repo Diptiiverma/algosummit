@@ -3,109 +3,128 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
-import { Send, Mail, ArrowRight } from "lucide-react";
+import { Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth, supabase } from "@/contexts/AuthContext";
 
 export default function ContactAndCTA() {
-  const [email, setEmail] = useState("");
+  const { user } = useAuth();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: ""
+  });
 
-  const handleRoadmap = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Roadmap PDF sent! Check your email.");
-    setEmail("");
+    setIsSubmitting(true);
+
+    try {
+      const { error } = await supabase.from("feedback").insert({
+        user_id: user?.id || null,
+        type: "feedback",
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+        status: "pending"
+      });
+
+      if (error) throw error;
+
+      toast.success("Message sent! We'll get back to you soon.");
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error: any) {
+      console.error("Feedback submission error:", error);
+      toast.error(error.message || "Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <>
-      {/* Email capture */}
-      <section className="py-20 bg-card/50">
+      <section className="py-20 scroll-mt-4" id="contact">
         <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mx-auto max-w-xl text-center"
-          >
-            <Mail className="mx-auto mb-4 h-10 w-10 text-primary" />
-            <h2 className="mb-3 font-heading text-2xl font-bold md:text-3xl">
-              Get Free DSA Roadmap PDF
-            </h2>
-            <p className="mb-6 text-muted-foreground">
-              Enter your email to receive a structured DSA learning roadmap — completely free
-            </p>
-            <form onSubmit={handleRoadmap} className="flex gap-3">
-              <Input
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="flex-1"
-              />
-              <Button variant="hero" type="submit">
-                Send <ArrowRight className="ml-1 h-4 w-4" />
-              </Button>
-            </form>
-          </motion.div>
-        </div>
-      </section>
+          <div className="mx-auto flex max-w-5xl items-center justify-center">
 
-      {/* Feedback */}
-      <section className="py-20" id="contact">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mx-auto max-w-xl"
-          >
-            <h2 className="mb-3 text-center font-heading text-2xl font-bold md:text-3xl">
-              Get in Touch
-            </h2>
-            <p className="mb-8 text-center text-muted-foreground">
-              Have a question or feedback? We'd love to hear from you
-            </p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                toast.success("Message sent! We'll get back to you soon.");
-              }}
-              className="flex flex-col gap-4"
-            >
-              <Input placeholder="Your name" required />
-              <Input type="email" placeholder="Your email" required />
-              <Textarea placeholder="Your message..." rows={4} required />
-              <Button variant="hero" type="submit" className="self-end">
-                <Send className="mr-2 h-4 w-4" />
-                Send Message
-              </Button>
-            </form>
-          </motion.div>
-        </div>
-      </section>
+            {/* Form with relative positioning so girl can overlap */}
+            <div className="relative w-full max-w-xl">
 
-      {/* Final CTA */}
-      <section className="py-20">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mx-auto max-w-2xl rounded-3xl bg-hero-gradient p-10 text-center text-primary-foreground shadow-xl md:p-14"
-          >
-            <h2 className="mb-4 font-heading text-3xl font-bold md:text-4xl">
-              Ready to Master DSA?
-            </h2>
-            <p className="mb-8 text-primary-foreground/80">
-              Start your journey today with structured notes and curated problem sets
-            </p>
-            <Button variant="accent" size="xl" asChild>
-              <a href="#topic-wise">
-                Start Learning Now
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
-            </Button>
-          </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="w-full text-center"
+              >
+                <h2 className="mb-3 font-heading text-2xl font-bold md:text-3xl">
+                  Get in Touch
+                </h2>
+                <p className="mb-8 text-muted-foreground">
+                  Have a question or feedback? We'd love to hear from you
+                </p>
+                <form
+                  onSubmit={handleSubmit}
+                  className="flex flex-col gap-4"
+                >
+                  <Input
+                    placeholder="Your name"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                    disabled={isSubmitting}
+                  />
+                  <Input
+                    type="email"
+                    placeholder="Your email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                    disabled={isSubmitting}
+                  />
+                  <Textarea
+                    placeholder="Your message..."
+                    rows={4}
+                    required
+                    value={formData.message}
+                    onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                    disabled={isSubmitting}
+                  />
+                  <Button
+                    variant="hero"
+                    type="submit"
+                    className="self-center min-w-[160px]"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    ) : (
+                      <Send className="mr-2 h-4 w-4" />
+                    )}
+                    {isSubmitting ? "Sending..." : "Send Message"}
+                  </Button>
+                </form>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="hidden md:block absolute -right-56 top-24 -translate-y-[85%] z-10"
+              >
+                <motion.img
+                  src="/contact.png"
+                  alt="Support"
+                  className="w-[22rem] lg:w-[26rem] object-contain"
+                  style={{ filter: "none" }}
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+                />
+              </motion.div>
+
+            </div>
+
+          </div>
         </div>
       </section>
     </>

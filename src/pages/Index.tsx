@@ -1,9 +1,10 @@
-import Navbar from "@/components/landing/Navbar";
+import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/landing/HeroSection";
-import ComparisonSection from "@/components/landing/ComparisonSection"; 
+import ComparisonSection from "@/components/landing/ComparisonSection";
 import LearningPathSection from "@/components/landing/LearningPathSection";
 import PreviewSections from "@/components/landing/PreviewSections";
 import WhyNotesSection from "@/components/landing/WhyNotesSection";
+import StudyResourcesSection from "@/components/landing/StudyResourcesSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
 import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import ContactAndCTA from "@/components/landing/ContactAndCTA";
@@ -30,7 +31,10 @@ const Index = () => {
         {/* 5. PRODUCT VALUE — Introduce premium notes after user sees the learning depth */}
         <WhyNotesSection />
 
-        {/* 6. PROCESS — Explain HOW to purchase AFTER user already wants the product */}
+        {/* 6. CURATED RESOURCES — Trust building + useful links */}
+        <StudyResourcesSection />
+
+        {/* 7. PROCESS — Explain HOW to purchase AFTER user already wants the product */}
         <HowItWorksSection />
 
         {/* 7. TRUST — Social proof just before final conversion push */}

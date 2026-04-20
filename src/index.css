@@ -1,8 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
+/* React Calendar Heatmap Custom Colors — Brighter Palette */
+.react-calendar-heatmap .color-empty {
+  fill: #1f2937;
+}
+
+.dark .react-calendar-heatmap .color-empty {
+  fill: #1e293b;
+}
+
+.react-calendar-heatmap .color-scale-1 {
+  fill: #14532d;
+  /* Sky Blue */
+}
+
+.react-calendar-heatmap .color-scale-2 {
+  fill: #166534;
+  /* Green */
+}
+
+.react-calendar-heatmap .color-scale-3 {
+  fill: #10b981;
+  /* Emerald */
+}
+
+.react-calendar-heatmap .color-scale-4 {
+  fill: #4ade80;
+  /* Light Green */
+}
+
+.react-calendar-heatmap rect {
+  rx: 3px;
+  ry: 3px;
+  transition: all 0.2s ease;
+}
+
+.react-calendar-heatmap rect:hover {
+  stroke: var(--primary);
+  stroke-width: 1px;
+  opacity: 0.8;
+  cursor: pointer;
+}
 
 /* ============================================================
    LIGHT MODE — Inspired by Image 1 (Anidio)
@@ -12,8 +54,10 @@
 @layer base {
   :root {
     /* ── Backgrounds ── */
-    --background: 252 60% 97%;          /* near-white with a violet tint */
-    --foreground: 258 45% 12%;          /* deep purple-black */
+    --background: 252 60% 97%;
+    /* near-white with a violet tint */
+    --foreground: 258 45% 12%;
+    /* deep purple-black */
 
     /* ── Card ── */
     --card: 0 0% 100%;
@@ -23,7 +67,8 @@
     --popover-foreground: 258 45% 12%;
 
     /* ── Primary (violet) ── */
-    --primary: 268 75% 55%;             /* vivid violet */
+    --primary: 268 75% 55%;
+    /* vivid violet */
     --primary-foreground: 0 0% 100%;
 
     /* ── Secondary ── */
@@ -87,8 +132,10 @@
      ============================================================ */
   .dark {
     /* ── Backgrounds ── */
-    --background: 252 40% 7%;           /* ultra-dark purple-black */
-    --foreground: 255 20% 92%;          /* soft lavender-white */
+    --background: 252 40% 7%;
+    /* ultra-dark purple-black */
+    --foreground: 255 20% 92%;
+    /* soft lavender-white */
 
     /* ── Card (slightly lighter dark) ── */
     --card: 254 38% 10%;
@@ -98,7 +145,8 @@
     --popover-foreground: 255 20% 92%;
 
     /* ── Primary (electric violet — neon) ── */
-    --primary: 270 100% 68%;            /* bright neon purple */
+    --primary: 270 100% 68%;
+    /* bright neon purple */
     --primary-foreground: 252 40% 7%;
 
     /* ── Secondary ── */
@@ -110,7 +158,8 @@
     --muted-foreground: 255 15% 55%;
 
     /* ── Accent (hot magenta/pink — like NFT neon) ── */
-    --accent: 290 100% 65%;             /* neon magenta */
+    --accent: 290 100% 65%;
+    /* neon magenta */
     --accent-foreground: 255 20% 92%;
 
     /* ── Destructive ── */
@@ -171,7 +220,12 @@
     background-attachment: fixed;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-heading;
   }
 }
@@ -180,6 +234,7 @@
    UTILITIES
    ============================================================ */
 @layer utilities {
+
   /* Gradient text */
   .text-gradient {
     @apply bg-clip-text text-transparent;
@@ -242,11 +297,13 @@
   .wave-bottom {
     position: relative;
   }
+
   .wave-bottom::after {
     content: '';
     position: absolute;
     bottom: -2px;
-    left: 0; right: 0;
+    left: 0;
+    right: 0;
     height: 60px;
     background: hsl(var(--background));
     clip-path: ellipse(55% 100% at 50% 100%);
@@ -258,6 +315,7 @@
     background: hsl(var(--card));
     border-radius: var(--radius);
   }
+
   .gradient-border::before {
     content: '';
     position: absolute;
@@ -268,6 +326,7 @@
     opacity: 0;
     transition: opacity 0.3s;
   }
+
   .gradient-border:hover::before {
     opacity: 1;
   }
@@ -279,12 +338,10 @@
 
   /* Shimmer effect for loading/highlights */
   .shimmer {
-    background: linear-gradient(
-      90deg,
-      hsl(var(--muted)) 25%,
-      hsl(var(--primary) / 0.08) 50%,
-      hsl(var(--muted)) 75%
-    );
+    background: linear-gradient(90deg,
+        hsl(var(--muted)) 25%,
+        hsl(var(--primary) / 0.08) 50%,
+        hsl(var(--muted)) 75%);
     background-size: 200% 100%;
     animation: shimmer 2s infinite;
   }
@@ -299,44 +356,105 @@
    KEYFRAME ANIMATIONS
    ============================================================ */
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-12px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 @keyframes shimmer {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
-  50%       { box-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 80px hsl(var(--primary) / 0.2); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 80px hsl(var(--primary) / 0.2);
+  }
 }
 
 @keyframes orbFloat {
-  0%   { transform: translate(0, 0) scale(1); }
-  33%  { transform: translate(20px, -15px) scale(1.05); }
-  66%  { transform: translate(-10px, 10px) scale(0.98); }
-  100% { transform: translate(0, 0) scale(1); }
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(20px, -15px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(-10px, 10px) scale(0.98);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
 }
 
 @keyframes neonFlicker {
-  0%, 100% { opacity: 1; }
-  92%       { opacity: 1; }
-  93%       { opacity: 0.85; }
-  94%       { opacity: 1; }
-  96%       { opacity: 0.9; }
-  98%       { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  93% {
+    opacity: 0.85;
+  }
+
+  94% {
+    opacity: 1;
+  }
+
+  96% {
+    opacity: 0.9;
+  }
+
+  98% {
+    opacity: 1;
+  }
 }
 
 @keyframes borderSpin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ============================================================
@@ -348,13 +466,16 @@
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: hsl(var(--muted));
 }
+
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--primary) / 0.4);
   border-radius: 99px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--primary) / 0.7);
 }
@@ -408,6 +529,7 @@ nav.sticky {
 .rounded-2xl.border.bg-card {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
+
 .rounded-2xl.border.bg-card:hover {
   transform: translateY(-2px);
   border-color: hsl(var(--primary) / 0.25);
@@ -418,6 +540,7 @@ nav.sticky {
   background: hsl(var(--card));
   border-color: hsl(var(--border));
 }
+
 .dark .rounded-2xl.border.bg-card:hover {
   border-color: hsl(var(--primary) / 0.45);
   box-shadow:
@@ -435,11 +558,13 @@ a[class*="bg-hero-gradient"] {
   overflow: hidden;
   transition: box-shadow 0.3s, transform 0.2s;
 }
+
 button[class*="bg-hero-gradient"]:hover,
 a[class*="bg-hero-gradient"]:hover {
   transform: translateY(-1px);
   box-shadow: 0 8px 24px hsl(var(--primary) / 0.35);
 }
+
 .dark button[class*="bg-hero-gradient"]:hover,
 .dark a[class*="bg-hero-gradient"]:hover {
   box-shadow: 0 0 30px hsl(var(--primary) / 0.5), 0 8px 24px hsl(var(--primary) / 0.3);
@@ -480,18 +605,21 @@ a[class*="bg-hero-gradient"]:hover {
 }
 
 /* ── Progress bar ──────────────────────────────────────── */
-.dark [role="progressbar"] > div {
+.dark [role="progressbar"]>div {
   background: var(--hero-gradient);
   box-shadow: 0 0 8px hsl(var(--primary) / 0.6);
 }
 
 /* ── Inputs ─────────────────────────────────────────────── */
-.dark input, .dark textarea {
+.dark input,
+.dark textarea {
   background: hsl(var(--input));
   border-color: hsl(var(--border));
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.dark input:focus, .dark textarea:focus {
+
+.dark input:focus,
+.dark textarea:focus {
   border-color: hsl(var(--primary) / 0.6);
   box-shadow: 0 0 0 2px hsl(var(--primary) / 0.15), 0 0 12px hsl(var(--primary) / 0.1);
 }
@@ -514,6 +642,7 @@ a[class*="bg-hero-gradient"]:hover {
 .dark [class*="from-violet-500"] {
   box-shadow: 0 4px 24px hsl(270 100% 60% / 0.3);
 }
+
 .dark [class*="from-amber-400"] {
   box-shadow: 0 4px 24px hsl(38 95% 58% / 0.25);
 }
@@ -548,7 +677,9 @@ body::after {
 }
 
 /* ── Smooth theme transition ───────────────────────────── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   transition-property: background-color, border-color, box-shadow, color;
   transition-duration: 300ms;
   transition-timing-function: ease;
@@ -562,4 +693,119 @@ body::after {
 /* ── Loading spinner ────────────────────────────────────── */
 .dark .animate-spin.text-primary {
   filter: drop-shadow(0 0 6px hsl(var(--primary) / 0.7));
+}
+
+/* Animations & Effects */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(139, 92, 246, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+  }
+}
+
+.animate-today-pulse {
+  animation: pulse-ring 2s infinite;
+}
+
+.stat-card-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px -10px hsl(var(--primary) / 0.5);
+}
+
+.progress-bar-thick {
+  height: 12px !important;
+}
+
+.difficulty-bar-filled {
+  @apply h-full transition-all duration-1000 ease-out rounded-full;
+}
+
+/* Heatmap Tooltip Style */
+.heatmap-tooltip {
+  @apply bg-popover text-popover-foreground px-3 py-1.5 rounded-lg border border-border shadow-xl text-[11px] font-medium z-[9999];
+}
+
+/* Custom Character & Illustration Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 10px currentColor);
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+    filter: drop-shadow(0 0 25px currentColor);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 10px currentColor);
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(15px) rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg) translateX(15px) rotate(-360deg);
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-float-slow {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.character-transition {
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glow-purple {
+  filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.6));
+}
+
+.glow-orange {
+  filter: drop-shadow(0 0 25px rgba(245, 158, 11, 0.6));
+}
+
+.glow-orange {
+  filter: drop-shadow(0 0 25px rgba(249, 115, 22, 0.6));
 }

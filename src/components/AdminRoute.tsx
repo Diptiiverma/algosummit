@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 export default function AdminRoute({ children }: { children: React.ReactNode }) {
-  const { user, isAdmin, loading } = useAuth();
+  const { user, isAdmin, loading, profileLoading } = useAuth();
 
-  if (loading) {
+  // Wait for auth + profile to fully load before deciding
+  if (loading || profileLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -38,3 +39,4 @@ export default function AdminRoute({ children }: { children: React.ReactNode }) 
 
   return <>{children}</>;
 }
+

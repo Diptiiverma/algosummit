@@ -1,16 +1,18 @@
-import { motion } from "framer-motion";
-import { Brain, Zap, CheckCircle2, MessageCircle } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Brain, Zap, CheckCircle2, MessageCircle, ArrowRight } from "lucide-react";
 
 const learningPaths = [
   {
     id: "topic",
     icon: Brain,
     label: "Topic-Wise Learning",
+    href: "/#topic-wise",
     color: "from-violet-500 to-purple-600",
     softBg: "bg-violet-50 dark:bg-violet-950/30",
     border: "border-violet-200 dark:border-violet-800",
-    accent: "text-violet-600 dark:text-violet-400",
     checkColor: "text-violet-500",
+    ctaColor: "bg-violet-600 hover:bg-violet-700",
     points: [
       "Deep conceptual understanding",
       "Step-by-step learning",
@@ -21,11 +23,12 @@ const learningPaths = [
     id: "pattern",
     icon: Zap,
     label: "Pattern-Wise Learning",
-    color: "from-amber-400 to-orange-500",
-    softBg: "bg-amber-50 dark:bg-amber-950/30",
-    border: "border-amber-200 dark:border-amber-800",
-    accent: "text-amber-600 dark:text-amber-400",
-    checkColor: "text-amber-500",
+    href: "/#pattern-wise",
+    color: "from-orange-400 to-orange-500",
+    softBg: "bg-orange-50 dark:bg-orange-950/30",
+    border: "border-orange-200 dark:border-orange-800",
+    checkColor: "text-orange-500",
+    ctaColor: "bg-orange-500 hover:bg-orange-600",
     points: [
       "Fast problem recognition",
       "Interview-focused solving",
@@ -34,25 +37,39 @@ const learningPaths = [
   },
 ];
 
-function LearningCard({ path }: { path: typeof learningPaths[0] }) {
+function LearningCard({
+  path,
+  index,
+  onHover,
+  onLeave
+}: {
+  path: typeof learningPaths[0];
+  index: number;
+  onHover: () => void;
+  onLeave: () => void;
+}) {
   const Icon = path.icon;
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className={`rounded-2xl border ${path.border} ${path.softBg} overflow-hidden`}
+      transition={{ delay: index * 0.1 }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      onMouseEnter={onHover}
+      onMouseLeave={onLeave}
+      className={`rounded-2xl border ${path.border} ${path.softBg} overflow-hidden flex flex-col cursor-pointer transition-shadow hover:shadow-xl`}
     >
+      {/* Header */}
       <div className={`bg-gradient-to-r ${path.color} p-4 flex items-center gap-3`}>
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/20 backdrop-blur">
-          <Icon className="h-6 w-6 text-white" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur">
+          <Icon className="h-5 w-5 text-white" />
         </div>
-        <div>
-          <div className="font-heading text-base font-bold text-white">{path.label}</div>
-        </div>
+        <div className="font-heading text-base font-bold text-white">{path.label}</div>
       </div>
 
-      <ul className="p-4 space-y-2">
+      {/* Points */}
+      <ul className="p-4 space-y-2 flex-1">
         {path.points.map((pt, i) => (
           <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
             <CheckCircle2 className={`mt-0.5 h-4 w-4 shrink-0 ${path.checkColor}`} />
@@ -60,14 +77,27 @@ function LearningCard({ path }: { path: typeof learningPaths[0] }) {
           </li>
         ))}
       </ul>
+
+      {/* CTA */}
+      <div className="px-4 pb-4">
+        <a
+          href={path.href}
+          className={`group flex w-full items-center justify-center gap-2 rounded-xl ${path.ctaColor} px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200`}
+        >
+          Start This Path
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
     </motion.div>
   );
 }
 
 export default function ComparisonSection() {
+  const [hoveredSection, setHoveredSection] = useState<"topic" | "pattern" | null>(null);
+
   return (
-    <section className="py-16" id="comparison">
-      <div className="container">
+    <section className="py-16 scroll-mt-4 overflow-hidden" id="comparison">
+      <div className="container relative">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -80,21 +110,77 @@ export default function ComparisonSection() {
           <p className="text-muted-foreground">Quick overview to guide your choice</p>
         </motion.div>
 
-        <div className="mx-auto max-w-4xl grid gap-5 md:grid-cols-2">
-          {learningPaths.map((path) => (
-            <LearningCard key={path.id} path={path} />
-          ))}
+        <div className="mx-auto max-w-2xl relative">
+          {/* Decorative Images - Desktop Only */}
+          {/* Topic Wise Boy */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className={`absolute -left-[320px] top-0 hidden xl:block w-72 pointer-events-none character-transition ${hoveredSection === "topic"
+              ? "scale-105 glow-purple z-20 brightness-110"
+              : hoveredSection === "pattern"
+                ? "opacity-30 blur-[3px] scale-95 z-10"
+                : "opacity-100 blur-0 scale-100 animate-float-slow z-10"
+              }`}
+          >
+            <img
+              src="/topic-wise.png"
+              alt="Topic-wise illustration"
+              className="w-full h-auto animate-pulse-slow text-purple-500"
+            />
+          </motion.div>
+
+          {/* Pattern Wise Girl */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className={`absolute -right-[320px] top-0 hidden xl:block w-72 pointer-events-none character-transition ${hoveredSection === "pattern"
+              ? "scale-105 glow-orange z-20 brightness-110"
+              : hoveredSection === "topic"
+                ? "opacity-30 blur-[3px] scale-95 z-10"
+                : "opacity-100 blur-0 scale-100 animate-float-slow z-10"
+              }`}
+          >
+            <img
+              src="/pattern-wise.png"
+              alt="Pattern-wise illustration"
+              className="w-full h-auto animate-pulse-slow text-orange-500"
+            />
+          </motion.div>
+
+          <div className="grid gap-5 md:grid-cols-2 relative z-10">
+            {learningPaths.map((path, i) => (
+              <LearningCard
+                key={path.id}
+                path={path}
+                index={i}
+                onHover={() => setHoveredSection(path.id as "topic" | "pattern")}
+                onLeave={() => setHoveredSection(null)}
+              />
+            ))}
+          </div>
         </div>
 
-        <div className="mt-6 flex justify-center">
+        {/* PathBot CTA — more prominent */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-8 flex justify-center"
+        >
           <button
             onClick={() => window.dispatchEvent(new Event("open-path-bot"))}
-            className="inline-flex items-center gap-2 rounded-xl border border-border/60 bg-card px-4 py-2 text-sm font-semibold hover:border-violet-400 hover:bg-violet-50 dark:hover:bg-violet-950/30 transition-colors"
+            className="group inline-flex items-center gap-2.5 rounded-xl border border-violet-300 dark:border-violet-700 bg-violet-50 dark:bg-violet-950/40 px-5 py-3 text-sm font-semibold text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-900/50 hover:border-violet-400 transition-all duration-200 shadow-sm"
           >
-            <MessageCircle className="h-4 w-4 text-violet-600" />
-            Still confused? Ask Path Bot for a personalized recommendation.
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            Still confused? Ask Path Bot →
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 shrink-0" />
           </button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

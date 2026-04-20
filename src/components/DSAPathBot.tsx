@@ -151,7 +151,7 @@ export default function DSAPathBot() {
     if (key === "goal") return "Great choice 👍";
     if (key === "struggle") return "Almost there 👀";
     return null;
-    };
+  };
 
   const addBotMessage = (
     text: string,
@@ -212,7 +212,7 @@ export default function DSAPathBot() {
               {
                 id: nextId(),
                 role: "bot",
-              text: `${rec.emoji} ${rec.title}\n\n${rec.message}`,
+                text: `${rec.emoji} ${rec.title}\n\n${rec.message}`,
               },
             ]);
             setDone(true);
@@ -243,11 +243,12 @@ export default function DSAPathBot() {
               initial={{ opacity: 0, y: 10, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="bg-card border border-border/50 shadow-lg rounded-2xl px-4 py-2 text-sm font-medium text-foreground cursor-pointer max-w-[200px] text-center"
+              className="bg-card border border-border/50 shadow-lg rounded-2xl px-4 py-2 text-sm font-medium text-foreground cursor-pointer max-w-[200px] text-center hidden sm:block"
               onClick={() => setOpen(true)}
             >
               🤔 Which path is right for me?
             </motion.div>
+
           )}
         </AnimatePresence>
 
@@ -276,7 +277,8 @@ export default function DSAPathBot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
-            className="fixed bottom-24 right-6 z-50 w-[400px] max-h-[620px] flex flex-col rounded-2xl border border-border/50 bg-card shadow-2xl overflow-hidden"
+            className="fixed bottom-0 right-0 sm:bottom-24 sm:right-6 z-[60] w-full sm:w-[400px] max-h-[100dvh] sm:max-h-[620px] flex flex-col rounded-none sm:rounded-2xl border-x-0 border-b-0 sm:border border-border/50 bg-card shadow-2xl overflow-hidden"
+
           >
             {/* Header */}
             <div className="flex items-center gap-3 bg-gradient-to-r from-violet-600 to-purple-700 px-4 py-3">
@@ -311,11 +313,10 @@ export default function DSAPathBot() {
                 >
                   {/* Bubble */}
                   <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                      msg.role === "user"
+                    className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${msg.role === "user"
                         ? "bg-gradient-to-br from-violet-500 to-purple-600 text-white rounded-br-sm"
                         : "bg-card border border-border/50 text-foreground rounded-bl-sm shadow-sm"
-                    }`}
+                      }`}
                   >
                     {msg.text.split("\n").map((line, i) => (
                       <span key={i}>
